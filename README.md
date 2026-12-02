@@ -1,6 +1,6 @@
-# Theorie oefenen – auto (B)
+# Auto-theorie-Royale
 
-Een oefen-app voor het CBR theorie-examen auto, in dezelfde opzet als het echte examen sinds april 2025:
+Oefenexamens voor het CBR theorie-examen auto (rijbewijs B), in dezelfde opzet als het echte examen sinds april 2025:
 **50 meerkeuzevragen, 30 minuten, geslaagd bij 44 goed.**
 
 - Examens per reeks van 50 vragen, met schematische tekeningen van borden en verkeerssituaties.
@@ -15,7 +15,7 @@ Zelfgemaakt oefenmateriaal, geen officiële CBR-vragen.
 
 1. Repository-instellingen → **Pages** → *Build and deployment* → Source: **Deploy from a branch**.
 2. Branch: **main**, map: **/ (root)** → **Save**.
-3. Na 1–2 minuten staat de app op `https://<gebruikersnaam>.github.io/theorie-oefenen/`.
+3. Na 1–2 minuten staat de app op `https://qt1290.github.io/Auto-theorie-Royale/`.
 
 ## Nieuwe examens laten maken
 

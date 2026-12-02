@@ -1,9 +1,9 @@
 # CLAUDE.md – werkwijze voor nieuwe examens
 
-Dit is een statische oefen-app voor het CBR theorie-examen auto (B), gehost op GitHub Pages.
+Dit is Auto-theorie-Royale: een statische oefen-app voor het CBR theorie-examen auto (B), gehost op GitHub Pages.
 Er is geen build-stap: `index.html` laadt `js/beeld.js` (tekeningen) en `js/app.js` (de app).
 Examens staan als JSON in `exams/`. Resultaten van de gebruiker staan alleen in `localStorage`
-van het apparaat (sleutel `theorie-oefenen:v1`).
+van het apparaat (sleutel `auto-theorie-royale:v1`).
 
 ## Een nieuwe reeks maken (de gewone opdracht)
 

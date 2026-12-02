@@ -1,8 +1,8 @@
-/* Theorie oefenen – auto (B). Statische app: alle gegevens blijven op dit apparaat (localStorage). */
+/* Auto-theorie-Royale – oefenexamens auto (B). Statische app: alle gegevens blijven op dit apparaat (localStorage). */
 (function () {
   "use strict";
 
-  const OPSLAG = "theorie-oefenen:v1";
+  const OPSLAG = "auto-theorie-royale:v1";
   const DUUR = 30 * 60; // seconden
   const SLAAG = 44;
 
@@ -111,7 +111,7 @@
   async function home() {
     stopTimer();
     try { await laadIndex(); } catch (e) {
-      $app.innerHTML = kop("Theorie oefenen") + `<main class="pagina"><div class="kaart"><h2>De examens konden niet worden geladen</h2><p>Controleer je internetverbinding en probeer het opnieuw.</p></div></main>`;
+      $app.innerHTML = kop("Auto-theorie-Royale") + `<main class="pagina"><div class="kaart"><h2>De examens konden niet worden geladen</h2><p>Controleer je internetverbinding en probeer het opnieuw.</p></div></main>`;
       return;
     }
     let lopend = "";
@@ -146,7 +146,7 @@
         ${zwak.length ? zwak.map((z) => balkRij(z.naam, z.fout, z.totaal)).join("") : "<p>Nog te weinig gegevens.</p>"}
         <div class="knoppen"><a class="knop licht" href="#/voortgang">Volledig overzicht</a>${fouten ? `<a class="knop licht" href="#/fouten">Oefen je fouten (${fouten})</a>` : ""}</div>
       </section>` : "";
-    $app.innerHTML = kop("Theorie oefenen") + `<main class="pagina">
+    $app.innerHTML = kop("Auto-theorie-Royale") + `<main class="pagina">
       ${lopend}
       <section class="intro"><h1>Oefenexamens theorie auto</h1><p class="lead">Net als bij het CBR: 50 vragen in één geheel, 30 minuten, geslaagd bij 44 goed.</p>${stats4()}</section>
       ${voortgang}
@@ -481,7 +481,7 @@
       const blob = new Blob([JSON.stringify(DB, null, 1)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `theorie-oefenen-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `auto-theorie-royale-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
     };
     document.getElementById("herstel").onchange = async (e) => {
@@ -503,7 +503,7 @@
     const P = DB.pogingen;
     const ond = aggregaat("onderwerp"), vd = aggregaat("vaardigheid");
     const regels = [];
-    regels.push("THEORIE OEFENEN – VOORTGANG (voor Claude)");
+    regels.push("AUTO-THEORIE-ROYALE – VOORTGANG (voor Claude)");
     regels.push("Datum: " + new Date().toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" }));
     regels.push(`Examens gemaakt: ${P.length} · geslaagd: ${P.filter((p) => p.geslaagd).length}`);
     regels.push("Scores (oud → nieuw): " + P.map((p) => `${p.titel} ${p.score}/50`).join(", "));
@@ -583,7 +583,7 @@
   }
 
   function fout(msg) {
-    $app.innerHTML = kop("Theorie oefenen", "#/") + `<main class="pagina"><section class="kaart"><h2>Er ging iets mis</h2><p>${esc(msg)}</p><div class="knoppen"><a class="knop" href="#/">Terug</a></div></section></main>`;
+    $app.innerHTML = kop("Auto-theorie-Royale", "#/") + `<main class="pagina"><section class="kaart"><h2>Er ging iets mis</h2><p>${esc(msg)}</p><div class="knoppen"><a class="knop" href="#/">Terug</a></div></section></main>`;
   }
 
   /* ------------------------------------------------------------ router */
