@@ -1,0 +1,15 @@
+{
+  "versie": 1,
+  "reeksen": [
+    {
+      "id": "reeks-01",
+      "titel": "Reeks 1",
+      "datum": "2026-12-02",
+      "omschrijving": "december 2026 · alle onderwerpen",
+      "examens": [
+        { "id": "r01-e01", "titel": "Examen 1", "bestand": "reeks-01/examen-01.json", "omschrijving": "50 vragen · alle CBR-onderwerpen" },
+        { "id": "r01-e02", "titel": "Examen 2", "bestand": "reeks-01/examen-02.json", "omschrijving": "50 vragen · alle CBR-onderwerpen" }
+      ]
+    }
+  ]
+}

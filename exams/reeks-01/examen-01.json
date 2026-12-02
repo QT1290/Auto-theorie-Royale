@@ -1,0 +1,1361 @@
+{
+ "id": "r01-e01",
+ "titel": "Examen 1",
+ "omschrijving": "Reeks 1 · alle onderwerpen",
+ "versie": 1,
+ "vragen": [
+  {
+   "id": "r01-e01-01",
+   "onderwerp": "verkeerstekens",
+   "vaardigheid": "kennis",
+   "vraag": "Je rijdt buiten de bebouwde kom en passeert dit bord. Hoe hard mag je daarna maximaal rijden, als er geen andere borden staan?",
+   "opties": [
+    "60 km/h",
+    "80 km/h",
+    "100 km/h"
+   ],
+   "antwoord": 1,
+   "uitleg": "Dit bord betekent: einde van de maximumsnelheid van 60 km/h. Daarna geldt weer de gewone maximumsnelheid. Op een gewone weg buiten de bebouwde kom is dat 80 km/h.",
+   "ezelsbrug": "Een getal met strepen erdoor = die beperking is voorbij. Dan val je terug op de standaard: in de kom 50, erbuiten 80.",
+   "beeld": {
+    "type": "bord",
+    "code": "A2",
+    "waarde": 60
+   }
+  },
+  {
+   "id": "r01-e01-02",
+   "onderwerp": "veilig-rijden",
+   "vaardigheid": "gevaarherkenning",
+   "vraag": "Je rijdt 50 km/h door een woonwijk. Ongeveer 40 meter voor je loopt een klein kind alleen op de stoep, vlak bij de stoeprand. Wat doe je?",
+   "opties": [
+    "Remmen",
+    "Gas loslaten",
+    "Niets"
+   ],
+   "antwoord": 1,
+   "uitleg": "Een jong kind zonder begeleiding is onvoorspelbaar en kan zomaar de weg op lopen. Het gevaar is er nog niet direct, maar het kan snel ontstaan. Laat het gas los en wees klaar om te remmen.",
+   "ezelsbrug": "Klein kind, groot gevaar: voet van het gas, voet boven de rem.",
+   "situatie": true,
+   "beeld": {
+    "type": "weg",
+    "breedte": 40,
+    "hoogte": 22,
+    "label": "50 km/h – bebouwde kom",
+    "elementen": [
+     {
+      "el": "voertuig",
+      "x": -14,
+      "y": -1.75,
+      "h": 0,
+      "jij": true
+     },
+     {
+      "el": "persoon",
+      "x": 8,
+      "y": -4.4,
+      "h": 90,
+      "kind": true,
+      "kleur": "#e67e22"
+     },
+     {
+      "el": "huis",
+      "x": -20,
+      "y": -14,
+      "w": 7,
+      "h": 6
+     },
+     {
+      "el": "huis",
+      "x": -11,
+      "y": -14,
+      "w": 7,
+      "h": 6
+     },
+     {
+      "el": "huis",
+      "x": 0,
+      "y": -14,
+      "w": 7,
+      "h": 6
+     },
+     {
+      "el": "huis",
+      "x": 10,
+      "y": -14,
+      "w": 7,
+      "h": 6
+     },
+     {
+      "el": "label",
+      "x": 8,
+      "y": -8.2,
+      "tekst": "kind alleen op de stoep",
+      "klein": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01-e01-03",
+   "onderwerp": "voorrang",
+   "vaardigheid": "inzicht",
+   "vraag": "Dit is een gelijkwaardig kruispunt. Wie mag als eerste rijden?",
+   "opties": [
+    "De fietser",
+    "De gele auto",
+    "Jij"
+   ],
+   "antwoord": 0,
+   "uitleg": "Op een gelijkwaardig kruispunt gaat verkeer van rechts voor, ook fietsers. De fietser komt voor jou van rechts en heeft zelf niemand van rechts. Daarna mag jij (jij komt voor de gele auto van rechts). De gele auto is als laatste.",
+   "ezelsbrug": "Rechts gaat voor – ook als het 'maar' een fietser is.",
+   "beeld": {
+    "type": "kruispunt",
+    "voertuigen": [
+     {
+      "arm": "S",
+      "d": 10,
+      "beweging": "rechtdoor",
+      "jij": true
+     },
+     {
+      "arm": "E",
+      "d": 8.5,
+      "soort": "fiets",
+      "beweging": "rechtdoor",
+      "strook": 1.4
+     },
+     {
+      "arm": "W",
+      "d": 10,
+      "beweging": "rechtdoor",
+      "kleur": "geel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01-e01-04",
+   "onderwerp": "gebruik-weg",
+   "vaardigheid": "kennis",
+   "vraag": "Op de meeste autosnelwegen geldt overdag (van 6.00 tot 19.00 uur) een lagere maximumsnelheid. Hoe hoog is die?",
+   "opties": [
+    "100 km/h",
+    "110 km/h",
+    "120 km/h"
+   ],
+   "antwoord": 0,
+   "uitleg": "Op de meeste autosnelwegen mag je overdag maximaal 100 km/h. Dat staat op de borden langs de weg. 's Avonds en 's nachts mag je op sommige stukken harder, tot 130 km/h. De borden langs de weg zijn altijd leidend.",
+   "ezelsbrug": "Overdag honderd, 's avonds soms meer: het bord beslist."
+  },
+  {
+   "id": "r01-e01-05",
+   "onderwerp": "verkeerstekens",
+   "vaardigheid": "kennis",
+   "vraag": "Welk bord betekent: gesloten voor alle voertuigen, in beide richtingen?",
+   "opties": [
+    "Bord A",
+    "Bord B",
+    "Bord C"
+   ],
+   "antwoord": 0,
+   "uitleg": "Bord A (wit met een rode rand) betekent: gesloten voor alle voertuigen in beide richtingen. Bord B (rood met een witte balk) betekent: verboden in te rijden; je mag er alleen vanaf deze kant niet in. Bord C is een parkeerverbod.",
+   "ezelsbrug": "Leeg wit rondje = er mag niemand in. Witte balk = alleen vanaf deze kant dicht.",
+   "beeld": {
+    "type": "borden",
+    "items": [
+     {
+      "code": "C1"
+     },
+     {
+      "code": "C2"
+     },
+     {
+      "code": "E1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01-e01-06",
+   "onderwerp": "bijzonder",
+   "vaardigheid": "kennis",
+   "vraag": "Op de autosnelweg staat een file. Mag je over de vluchtstrook rijden om sneller bij je afrit te komen?",
+   "opties": [
+    "Ja, als de vluchtstrook helemaal leeg is.",
+    "Nee. De vluchtstrook is voor pech, noodgevallen en hulpdiensten.",
+    "Ja, als je niet harder rijdt dan 50 km/h."
+   ],
+   "antwoord": 1,
+   "uitleg": "De vluchtstrook is er voor pech en noodgevallen, en zodat hulpdiensten snel bij een ongeluk kunnen komen. Je mag er niet overheen rijden om een file te ontwijken. Alleen als een matrixbord of verkeersregelaar het aangeeft, mag het wel.",
+   "ezelsbrug": "Vluchtstrook = vluchten voor nood, niet voor haast."
+  },
+  {
+   "id": "r01-e01-07",
+   "onderwerp": "voertuig",
+   "vaardigheid": "inzicht",
+   "vraag": "Je auto heeft een snelheidsassistent (ISA). Die laat zien hoe hard je mag en waarschuwt als je te hard rijdt. Wat is juist?",
+   "opties": [
+    "Je mag de snelheid aanhouden die het systeem aangeeft, ook als een bord iets anders zegt.",
+    "De borden langs de weg gelden. Het systeem kan een bord verkeerd lezen; jij blijft verantwoordelijk.",
+    "Zolang het systeem niet waarschuwt, rijd je nooit te hard."
+   ],
+   "antwoord": 1,
+   "uitleg": "De snelheidsassistent leest borden met een camera en gebruikt kaartgegevens. Die kunnen fout of verouderd zijn, bijvoorbeeld bij wegwerkzaamheden. Het bord langs de weg gaat altijd voor. Jij bent verantwoordelijk voor je snelheid.",
+   "ezelsbrug": "Het bord is de baas, niet de piep."
+  },
+  {
+   "id": "r01-e01-08",
+   "onderwerp": "voorrang",
+   "vaardigheid": "inzicht",
+   "vraag": "Op deze rotonde staan geen haaientanden en geen voorrangsborden. Wie mag als eerste?",
+   "opties": [
+    "Jij, want je rijdt al op de rotonde.",
+    "De gele auto, want die komt voor jou van rechts.",
+    "Wie het eerst bij het punt is waar jullie elkaar kruisen."
+   ],
+   "antwoord": 1,
+   "uitleg": "Zonder haaientanden of voorrangsborden is een rotonde een gelijkwaardig kruispunt: verkeer van rechts gaat voor. De auto die de rotonde op rijdt, komt voor jou van rechts. Op de meeste rotondes liggen wel haaientanden; dan heeft het verkeer óp de rotonde voorrang.",
+   "ezelsbrug": "Geen tanden op de weg? Dan gewoon: rechts gaat voor – ook rond het rondje.",
+   "beeld": {
+    "type": "rotonde",
+    "haaientanden": false,
+    "fietspad": "geen",
+    "zicht": 19,
+    "voertuigen": [
+     {
+      "ring": -128,
+      "jij": true
+     },
+     {
+      "arm": "S",
+      "d": 14.5,
+      "kleur": "geel"
+     }
+    ],
+    "extra": [
+     {
+      "el": "pijl",
+      "pts": [
+       [
+        -3.2,
+        -8.9
+       ],
+       [
+        0.0,
+        -10.0
+       ],
+       [
+        3.4,
+        -8.6
+       ]
+      ]
+     },
+     {
+      "el": "pijl",
+      "pts": [
+       [
+        1.75,
+        -11.8
+       ],
+       [
+        1.75,
+        -9.6
+       ],
+       [
+        3.6,
+        -8.2
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01-e01-09",
+   "onderwerp": "veilig-rijden",
+   "vaardigheid": "gevaarherkenning",
+   "vraag": "Je rijdt 80 km/h buiten de bebouwde kom. De auto voor je remt plotseling hard. Hij rijdt ongeveer 20 meter voor je. Wat doe je?",
+   "opties": [
+    "Remmen",
+    "Gas loslaten",
+    "Niets"
+   ],
+   "antwoord": 0,
+   "uitleg": "Je voorganger remt hard en hij is dichtbij. Je moet direct remmen om een aanrijding te voorkomen. Les: met 2 seconden afstand (bij 80 km/h ruim 40 meter) had je meer tijd gehad.",
+   "ezelsbrug": "Rode lampen dichtbij = meteen remmen. Rode lampen ver weg = eerst gas los.",
+   "situatie": true,
+   "beeld": {
+    "type": "weg",
+    "breedte": 40,
+    "hoogte": 18,
+    "landelijk": true,
+    "label": "80 km/h",
+    "elementen": [
+     {
+      "el": "voertuig",
+      "x": -10,
+      "y": -1.75,
+      "h": 0,
+      "jij": true
+     },
+     {
+      "el": "voertuig",
+      "x": 8,
+      "y": -1.75,
+      "h": 0,
+      "kleur": "grijs",
+      "remlicht": true
+     },
+     {
+      "el": "maat",
+      "x1": -7.6,
+      "x2": 5.6,
+      "y": -6.0,
+      "tekst": "ca. 20 m"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01-e01-10",
+   "onderwerp": "verkeerstekens",
+   "vaardigheid": "kennis",
+   "vraag": "Een verkeersregelaar staat op het kruispunt met zijn zijkant naar jou toe. Hij houdt zijn armen gestrekt opzij. Wat betekent dit voor jou?",
+   "opties": [
+    "Je moet stoppen.",
+    "Je moet voorrang verlenen aan al het verkeer.",
+    "Je mag doorrijden."
+   ],
+   "antwoord": 2,
+   "uitleg": "Zie je de voorkant of de achterkant van een verkeersregelaar met gestrekte armen, dan moet je stoppen. Zie je zijn zijkant, dan mag je doorrijden. Aanwijzingen van een verkeersregelaar gaan voor verkeerslichten, borden en regels.",
+   "ezelsbrug": "Borst of rug: stop. Zij: rij."
+  },
+  {
+   "id": "r01-e01-11",
+   "onderwerp": "verantwoord",
+   "vaardigheid": "kennis",
+   "vraag": "Je hebt op een feest alcohol gedronken. Wat zorgt ervoor dat je weer veilig kunt rijden?",
+   "opties": [
+    "Sterke koffie drinken.",
+    "Veel water drinken en goed eten.",
+    "Alleen tijd: wachten tot je lichaam de alcohol heeft afgebroken."
+   ],
+   "antwoord": 2,
+   "uitleg": "Je lichaam breekt alcohol langzaam af: ongeveer één glas per anderhalf uur. Koffie, water, eten of frisse lucht versnellen dat niet. Ze maken je hooguit wat wakkerder, maar je bent dan nog steeds onder invloed.",
+   "ezelsbrug": "Koffie maakt je een wakkere dronkaard, geen nuchtere bestuurder."
+  },
+  {
+   "id": "r01-e01-12",
+   "onderwerp": "gebruik-weg",
+   "vaardigheid": "inzicht",
+   "vraag": "Midden op de weg liggen een doorgetrokken en een onderbroken streep naast elkaar. Aan jouw kant ligt de onderbroken streep. Mag je over deze strepen rijden om de tractor in te halen?",
+   "opties": [
+    "Ja, als het veilig kan.",
+    "Nee, alleen de tegenliggers mogen erover.",
+    "Nee, niemand mag erover."
+   ],
+   "antwoord": 0,
+   "uitleg": "Je kijkt naar de streep die aan jouw kant ligt. Is die onderbroken, dan mag je erover, bijvoorbeeld om in te halen. De tegenliggers hebben de doorgetrokken streep aan hun kant en mogen er niet over.",
+   "ezelsbrug": "De streep die het dichtst bij jou ligt, bepaalt wat jij mag.",
+   "beeld": {
+    "type": "weg",
+    "breedte": 40,
+    "hoogte": 18,
+    "landelijk": true,
+    "middenstreep": "dubbel-onderbroken-rechts",
+    "elementen": [
+     {
+      "el": "voertuig",
+      "x": -12,
+      "y": -1.75,
+      "h": 0,
+      "jij": true
+     },
+     {
+      "el": "voertuig",
+      "x": 4,
+      "y": -1.75,
+      "h": 0,
+      "soort": "tractor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01-e01-13",
+   "onderwerp": "bijzonder",
+   "vaardigheid": "inzicht",
+   "vraag": "Je wilt de autosnelweg verlaten via de uitvoegstrook. Wanneer verminder je je snelheid?",
+   "opties": [
+    "Al op de rechterrijstrook, ruim voor de uitvoegstrook.",
+    "Pas in de bocht van de afrit; daar rem je stevig.",
+    "Pas op de uitvoegstrook."
+   ],
+   "antwoord": 2,
+   "uitleg": "Op de doorgaande rijbaan houd je je snelheid aan, zodat je het verkeer achter je niet hindert. Ga zo vroeg mogelijk naar de uitvoegstrook en verminder daar rustig je snelheid, zodat je de bocht van de afrit veilig neemt.",
+   "ezelsbrug": "Eerst eruit, dan rustig aan."
+  },
+  {
+   "id": "r01-e01-14",
+   "onderwerp": "voorrang",
+   "vaardigheid": "inzicht",
+   "vraag": "Jij en de groene auto hebben allebei groen licht. Wie mag als eerste?",
+   "opties": [
+    "Jij, want je hebt groen licht.",
+    "Wie het eerst op het kruispunt is.",
+    "De groene auto, want die gaat rechtdoor."
+   ],
+   "antwoord": 2,
+   "uitleg": "Hebben jullie allebei groen licht, dan geldt de regel voor afslaan: wie afslaat, laat het rechtdoorgaande verkeer op dezelfde weg voorgaan. Jij slaat linksaf, de tegenligger gaat rechtdoor.",
+   "ezelsbrug": "Groen licht is geen voorrang. Afslaan = wachten op wie rechtdoor gaat.",
+   "beeld": {
+    "type": "kruispunt",
+    "lichten": [
+     {
+      "arm": "S",
+      "licht": "groen"
+     },
+     {
+      "arm": "N",
+      "licht": "groen"
+     }
+    ],
+    "voertuigen": [
+     {
+      "arm": "S",
+      "d": 10,
+      "beweging": "links",
+      "knipper": "L",
+      "jij": true
+     },
+     {
+      "arm": "N",
+      "d": 10,
+      "beweging": "rechtdoor",
+      "kleur": "groen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01-e01-15",
+   "onderwerp": "veilig-rijden",
+   "vaardigheid": "inzicht",
+   "vraag": "Je rijdt op de autosnelweg door een grote plas water. Je stuur voelt ineens heel licht aan. Wat doe je?",
+   "opties": [
+    "Hard remmen.",
+    "Gas loslaten en het stuur recht houden.",
+    "Snel naar de vluchtstrook sturen."
+   ],
+   "antwoord": 1,
+   "uitleg": "Je hebt last van aquaplaning: je banden rijden op een laagje water en hebben bijna geen grip. Remmen of hard sturen maakt het erger. Laat het gas los en houd het stuur recht tot de banden weer grip hebben.",
+   "ezelsbrug": "Water onder de banden? Voet los, handen stil."
+  },
+  {
+   "id": "r01-e01-16",
+   "onderwerp": "gebruik-weg",
+   "vaardigheid": "inzicht",
+   "vraag": "Je wilt bij het kruispunt linksaf. In welke rijstrook moet je gaan rijden?",
+   "opties": [
+    "Rijstrook A",
+    "Rijstrook B",
+    "Rijstrook C"
+   ],
+   "antwoord": 2,
+   "uitleg": "De pijlen op de weg laten zien welke kant je vanuit een rijstrook op mag. Om linksaf te gaan, kies je op tijd de rijstrook met de pijl naar links. Hier is dat de linker rijstrook: C.",
+   "ezelsbrug": "Volg de pijl op de weg: die vertelt waar jouw rijstrook heen gaat.",
+   "beeld": {
+    "type": "scene",
+    "breedte": 40,
+    "hoogte": 24,
+    "elementen": [
+     {
+      "el": "stoep",
+      "x1": -20,
+      "y1": -13.1,
+      "x2": 20,
+      "y2": -10.5
+     },
+     {
+      "el": "stoep",
+      "x1": -20,
+      "y1": 3.5,
+      "x2": 20,
+      "y2": 6.1
+     },
+     {
+      "el": "weg",
+      "x1": -20,
+      "y1": -10.5,
+      "x2": 20,
+      "y2": 3.5
+     },
+     {
+      "el": "weg",
+      "x1": 12,
+      "y1": -12,
+      "x2": 19,
+      "y2": 12
+     },
+     {
+      "el": "lijn",
+      "a": [
+       -20,
+       0
+      ],
+      "b": [
+       11,
+       0
+      ]
+     },
+     {
+      "el": "lijn",
+      "a": [
+       -20,
+       -3.5
+      ],
+      "b": [
+       -6,
+       -3.5
+      ],
+      "stijl": "onderbroken"
+     },
+     {
+      "el": "lijn",
+      "a": [
+       -6,
+       -3.5
+      ],
+      "b": [
+       11,
+       -3.5
+      ]
+     },
+     {
+      "el": "lijn",
+      "a": [
+       -20,
+       -7.0
+      ],
+      "b": [
+       -6,
+       -7.0
+      ],
+      "stijl": "onderbroken"
+     },
+     {
+      "el": "lijn",
+      "a": [
+       -6,
+       -7.0
+      ],
+      "b": [
+       11,
+       -7.0
+      ]
+     },
+     {
+      "el": "lijn",
+      "a": [
+       11,
+       -10.5
+      ],
+      "b": [
+       11,
+       0
+      ],
+      "dikte": 0.45
+     },
+     {
+      "el": "wegpijl",
+      "x": 4,
+      "y": -1.75,
+      "h": 0,
+      "vorm": "links"
+     },
+     {
+      "el": "wegpijl",
+      "x": 4,
+      "y": -5.25,
+      "h": 0,
+      "vorm": "rechtdoor"
+     },
+     {
+      "el": "wegpijl",
+      "x": 4,
+      "y": -8.75,
+      "h": 0,
+      "vorm": "rechtdoor-rechts"
+     },
+     {
+      "el": "voertuig",
+      "x": -14,
+      "y": -5.25,
+      "h": 0,
+      "jij": true
+     },
+     {
+      "el": "letter",
+      "x": -3,
+      "y": -1.75,
+      "tekst": "C"
+     },
+     {
+      "el": "letter",
+      "x": -3,
+      "y": -5.25,
+      "tekst": "B"
+     },
+     {
+      "el": "letter",
+      "x": -3,
+      "y": -8.75,
+      "tekst": "A"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01-e01-17",
+   "onderwerp": "wetgeving",
+   "vaardigheid": "kennis",
+   "vraag": "Welke verzekering is in Nederland verplicht voor een auto met een kenteken?",
+   "opties": [
+    "Een WA-verzekering",
+    "Een rechtsbijstandverzekering",
+    "Een allriskverzekering"
+   ],
+   "antwoord": 0,
+   "uitleg": "Een WA-verzekering is wettelijk verplicht. Die betaalt de schade die jij met je auto bij anderen veroorzaakt. Allrisk en rechtsbijstand zijn extra verzekeringen en niet verplicht.",
+   "ezelsbrug": "WA = Wettelijke Aansprakelijkheid: voor wat jij een ander aandoet."
+  },
+  {
+   "id": "r01-e01-18",
+   "onderwerp": "voorrang",
+   "vaardigheid": "inzicht",
+   "vraag": "Jij rijdt op de voorrangsweg. Uit de zijweg links komt een tram. Wie mag als eerste rijden?",
+   "opties": [
+    "Jij, want de tram staat bij haaientanden.",
+    "Wie het eerst bij het kruispunt is.",
+    "De tram, want een tram heeft altijd voorrang."
+   ],
+   "antwoord": 0,
+   "uitleg": "Een tram gaat alleen op een gelijkwaardig kruispunt altijd voor. Liggen er haaientanden of staat er een voorrangsbord voor de tram, dan moet ook de tram voorrang verlenen. Jij rijdt op de voorrangsweg.",
+   "ezelsbrug": "Haaientanden bijten ook trams.",
+   "beeld": {
+    "type": "kruispunt",
+    "tramrails": "NS",
+    "haaientanden": [
+     "N",
+     "S"
+    ],
+    "borden": [
+     {
+      "arm": "N",
+      "code": "B6"
+     },
+     {
+      "arm": "W",
+      "code": "B1"
+     }
+    ],
+    "voertuigen": [
+     {
+      "arm": "W",
+      "d": 10,
+      "beweging": "rechtdoor",
+      "jij": true
+     },
+     {
+      "arm": "N",
+      "d": 13,
+      "soort": "tram",
+      "beweging": "rechtdoor"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01-e01-19",
+   "onderwerp": "veilig-rijden",
+   "vaardigheid": "gevaarherkenning",
+   "vraag": "Je rijdt 50 km/h door een woonwijk. Ongeveer 60 meter voor je staat een vuilniswagen stil op jouw weghelft. Er lopen medewerkers achter de wagen. Wat doe je?",
+   "opties": [
+    "Remmen",
+    "Gas loslaten",
+    "Niets"
+   ],
+   "antwoord": 1,
+   "uitleg": "De vuilniswagen staat op jouw weghelft en er lopen mensen die zomaar kunnen oversteken. Het gevaar is nog niet dichtbij. Laat het gas los, zodat je rustig kunt stoppen of met ruime afstand langs kunt.",
+   "ezelsbrug": "Werk op de weg? Wees zelf de rem.",
+   "situatie": true
+  },
+  {
+   "id": "r01-e01-20",
+   "onderwerp": "verkeerstekens",
+   "vaardigheid": "kennis",
+   "vraag": "Wat betekent dit bord?",
+   "opties": [
+    "Doodlopende weg",
+    "Einde van een eenrichtingsweg",
+    "Tunnel"
+   ],
+   "antwoord": 0,
+   "uitleg": "Een blauw bord met een witte paal en een rode dwarsbalk betekent: doodlopende weg. Je kunt er niet verder dan het einde van de weg.",
+   "ezelsbrug": "Een T met een rode kop: hier loopt de weg dood.",
+   "beeld": {
+    "type": "bord",
+    "code": "L8"
+   }
+  },
+  {
+   "id": "r01-e01-21",
+   "onderwerp": "voorrang",
+   "vaardigheid": "inzicht",
+   "vraag": "Je wilt rechtdoor oversteken. Moet je de fietser op het fietspad voor laten gaan?",
+   "opties": [
+    "Ja",
+    "Nee, alleen het verkeer op de rijbaan",
+    "Nee, de fietser moet wachten tot jij weg bent"
+   ],
+   "antwoord": 0,
+   "uitleg": "Het fietspad hoort bij de voorrangsweg. De haaientanden liggen vóór het fietspad. Je verleent dus voorrang aan al het verkeer op de voorrangsweg, ook aan de fietser op het fietspad.",
+   "ezelsbrug": "Tanden vóór het fietspad = de fietser gaat voor.",
+   "beeld": {
+    "type": "kruispunt",
+    "zicht": 18,
+    "fietspaden": [
+     "W",
+     "E"
+    ],
+    "haaientanden": [
+     {
+      "arm": "S",
+      "afstand": 5.6
+     }
+    ],
+    "extra": [
+     {
+      "el": "fietspad",
+      "x1": -3.5,
+      "y1": -8.6,
+      "x2": 3.5,
+      "y2": -6.3,
+      "laag": "onder"
+     },
+     {
+      "el": "lijn",
+      "a": [
+       -3.5,
+       -6.2
+      ],
+      "b": [
+       3.5,
+       -6.2
+      ],
+      "stijl": "blok",
+      "laag": "onder"
+     },
+     {
+      "el": "lijn",
+      "a": [
+       -3.5,
+       -8.7
+      ],
+      "b": [
+       3.5,
+       -8.7
+      ],
+      "stijl": "blok",
+      "laag": "onder"
+     },
+     {
+      "el": "voertuig",
+      "x": -8.0,
+      "y": -7.45,
+      "h": 0,
+      "soort": "fiets"
+     },
+     {
+      "el": "pijl",
+      "pts": [
+       [
+        -6.6,
+        -7.45
+       ],
+       [
+        9,
+        -7.45
+       ]
+      ],
+      "dun": true
+     }
+    ],
+    "voertuigen": [
+     {
+      "arm": "S",
+      "d": 14.5,
+      "beweging": "rechtdoor",
+      "jij": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01-e01-22",
+   "onderwerp": "veilig-rijden",
+   "vaardigheid": "kennis",
+   "vraag": "Hoe stel je de hoofdsteun goed af?",
+   "opties": [
+    "Op de hoogte van je nek.",
+    "Zo laag mogelijk, dan zit hij niet in de weg.",
+    "De bovenkant op de hoogte van de bovenkant van je hoofd, zo dicht mogelijk bij je hoofd."
+   ],
+   "antwoord": 2,
+   "uitleg": "Een goed afgestelde hoofdsteun vangt je hoofd op bij een aanrijding van achteren. Zo voorkom je een whiplash. Staat hij te laag, dan klapt je hoofd eroverheen.",
+   "ezelsbrug": "Top van de steun = top van je hoofd."
+  },
+  {
+   "id": "r01-e01-23",
+   "onderwerp": "gebruik-weg",
+   "vaardigheid": "kennis",
+   "vraag": "Je komt om 10.10 uur aan in een blauwe zone en parkeert je auto. Op welke tijd zet je de parkeerschijf?",
+   "opties": [
+    "10.00 uur",
+    "10.30 uur",
+    "11.00 uur"
+   ],
+   "antwoord": 1,
+   "uitleg": "Je zet de parkeerschijf op je aankomsttijd. Je mag die afronden naar het eerstvolgende hele of halve uur, dus 10.30 uur. Terugzetten naar 10.00 uur mag niet, en later verzetten ook niet.",
+   "ezelsbrug": "Afronden mag, maar alleen vooruit."
+  },
+  {
+   "id": "r01-e01-24",
+   "onderwerp": "voertuig",
+   "vaardigheid": "inzicht",
+   "vraag": "Tijdens een lange rit gaat dit lampje branden en hoor je een signaal. Wat betekent dit en wat doe je?",
+   "opties": [
+    "De auto moet naar de garage. Maak binnenkort een afspraak.",
+    "De motor wordt te warm. Zet de verwarming aan.",
+    "De auto merkt dat je moe wordt. Neem zo snel mogelijk pauze op een veilige plek."
+   ],
+   "antwoord": 2,
+   "uitleg": "Nieuwe auto's hebben een systeem dat op je stuurgedrag let. Bij tekenen van vermoeidheid verschijnt vaak een koffiekopje. Neem dat serieus: stop op een veilige plek en neem rust.",
+   "ezelsbrug": "Koffiekopje op het dashboard = tijd voor een pauze, niet voor doorrijden.",
+   "beeld": {
+    "type": "lampje",
+    "soort": "koffie"
+   }
+  },
+  {
+   "id": "r01-e01-25",
+   "onderwerp": "veilig-rijden",
+   "vaardigheid": "gevaarherkenning",
+   "vraag": "Je rijdt 100 km/h op de rechterrijstrook van de autosnelweg. Een auto voegt vanaf de invoegstrook vlak voor je in, op ongeveer 15 meter. Wat doe je?",
+   "opties": [
+    "Remmen",
+    "Gas loslaten",
+    "Niets"
+   ],
+   "antwoord": 0,
+   "uitleg": "De auto komt heel dichtbij voor je rijden. Je moet direct remmen om genoeg afstand te krijgen en een aanrijding te voorkomen.",
+   "ezelsbrug": "Iemand snijdt je dichtbij? Rem eerst, erger je later.",
+   "situatie": true
+  },
+  {
+   "id": "r01-e01-26",
+   "onderwerp": "bijzonder",
+   "vaardigheid": "inzicht",
+   "vraag": "Je wilt in een rustige straat keren. Er nadert een fietser. Wat is juist?",
+   "opties": [
+    "Je laat de fietser voorgaan. Tijdens het keren laat je al het verkeer voorgaan.",
+    "Jij gaat voor, want je bent al begonnen.",
+    "De fietser moet wachten, want hij komt van links."
+   ],
+   "antwoord": 0,
+   "uitleg": "Keren is een bijzondere manoeuvre, net als achteruitrijden, wegrijden van een parkeerplaats en een uitrit verlaten. Daarbij laat je al het andere verkeer voorgaan.",
+   "ezelsbrug": "Doe je iets bijzonders, dan ben jij de minste."
+  },
+  {
+   "id": "r01-e01-27",
+   "onderwerp": "verkeerstekens",
+   "vaardigheid": "kennis",
+   "vraag": "Boven de spitsstrook staat een groene pijl. Wat betekent dit?",
+   "opties": [
+    "De spitsstrook is alleen voor vrachtwagens.",
+    "De spitsstrook is open. Je mag erop rijden.",
+    "De spitsstrook gaat zo dicht. Ga er snel af."
+   ],
+   "antwoord": 1,
+   "uitleg": "Een spitsstrook is alleen open als dat boven de strook wordt aangegeven, bijvoorbeeld met een groene pijl. Staat er een rood kruis boven, dan is de strook dicht en mag je er niet rijden.",
+   "ezelsbrug": "Groene pijl = gaan. Rood kruis = verboden.",
+   "beeld": {
+    "type": "matrixrij",
+    "items": [
+     {
+      "teken": "groen",
+      "label": "spitsstrook"
+     },
+     {
+      "teken": "snelheid",
+      "waarde": 100
+     },
+     {
+      "teken": "snelheid",
+      "waarde": 100
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01-e01-28",
+   "onderwerp": "veilig-rijden",
+   "vaardigheid": "gevaarherkenning",
+   "vraag": "Je rijdt 's avonds 80 km/h over een weg door een bos. Ongeveer 30 meter voor je springt een ree de weg op. Wat doe je?",
+   "opties": [
+    "Remmen",
+    "Gas loslaten",
+    "Niets"
+   ],
+   "antwoord": 0,
+   "uitleg": "Rem zo goed mogelijk en houd het stuur recht. Plotseling uitwijken voor een dier is vaak gevaarlijker dan het dier raken: je kunt tegen een boom of een tegenligger botsen.",
+   "ezelsbrug": "Dier voor je bumper: remmen, rechtdoor, niet slingeren.",
+   "situatie": true
+  },
+  {
+   "id": "r01-e01-29",
+   "onderwerp": "verantwoord",
+   "vaardigheid": "inzicht",
+   "vraag": "Achter je rijdt iemand heel dicht op je bumper. Wat doe je?",
+   "opties": [
+    "Rustig blijven, je snelheid gelijk houden en als het kan ruimte maken zodat hij kan passeren.",
+    "Even op je rem tikken als waarschuwing.",
+    "Harder rijden, zodat de afstand groter wordt."
+   ],
+   "antwoord": 0,
+   "uitleg": "Laat je niet opjagen en doe niets onverwachts. Een tik op de rem kan juist een aanrijding veroorzaken. Houd zelf extra afstand tot je voorganger, zodat je rustig kunt remmen als dat nodig is.",
+   "ezelsbrug": "Laat een bumperklever jou niet besturen: rustig blijven, ruimte geven."
+  },
+  {
+   "id": "r01-e01-30",
+   "onderwerp": "gebruik-weg",
+   "vaardigheid": "kennis",
+   "vraag": "Mag je buiten de bebouwde kom parkeren op de rijbaan van een voorrangsweg?",
+   "opties": [
+    "Ja",
+    "Nee"
+   ],
+   "antwoord": 1,
+   "uitleg": "Buiten de bebouwde kom is parkeren op de rijbaan van een voorrangsweg verboden. Het verkeer rijdt daar hard en verwacht geen stilstaande auto's.",
+   "ezelsbrug": "Voorrangsweg buiten de kom: doorrijden, niet parkeren."
+  },
+  {
+   "id": "r01-e01-31",
+   "onderwerp": "voorrang",
+   "vaardigheid": "kennis",
+   "vraag": "Je rijdt van een erf (woonerf) af en komt op een gewone weg. Wie moet je voor laten gaan?",
+   "opties": [
+    "Alleen verkeer van rechts.",
+    "Al het verkeer op de weg waar je op komt.",
+    "Niemand, want je rijdt al."
+   ],
+   "antwoord": 1,
+   "uitleg": "Een erf verlaten is net als een uitrit verlaten. Je laat al het verkeer voorgaan, ook voetgangers en fietsers.",
+   "ezelsbrug": "Van het erf af = net als van je oprit af: iedereen voor laten."
+  },
+  {
+   "id": "r01-e01-32",
+   "onderwerp": "veilig-rijden",
+   "vaardigheid": "inzicht",
+   "vraag": "'s Nachts word je verblind door een tegenligger met fel licht. Wat kun je het beste doen?",
+   "opties": [
+    "Even je ogen dichtdoen.",
+    "Naar de rechterkant van de weg kijken en je snelheid verminderen.",
+    "Zelf ook je grootlicht aanzetten."
+   ],
+   "antwoord": 1,
+   "uitleg": "Kijk niet in de lampen, maar naar de rechterkant van de weg (de kantstreep of berm). Zo houd je koers. Verminder je snelheid, want je ziet minder.",
+   "ezelsbrug": "Fel licht van voren: kijk naar rechts en rem af."
+  },
+  {
+   "id": "r01-e01-33",
+   "onderwerp": "bijzonder",
+   "vaardigheid": "inzicht",
+   "vraag": "Op een smalle weg wil je een ruiter op een paard inhalen. Wat doe je?",
+   "opties": [
+    "Rustig en met ruime afstand passeren, zonder te toeteren of hard op te trekken.",
+    "Toeteren, zodat het paard weet dat je eraan komt.",
+    "Snel voorbij rijden, zodat het paard maar kort last van je heeft."
+   ],
+   "antwoord": 0,
+   "uitleg": "Paarden schrikken snel van geluid en plotselinge bewegingen. Een schrikkend paard kan opzij springen. Rijd daarom langzaam, stil en met ruime afstand voorbij.",
+   "ezelsbrug": "Paard naast je: rustig, ruim en stil."
+  },
+  {
+   "id": "r01-e01-34",
+   "onderwerp": "verkeerstekens",
+   "vaardigheid": "kennis",
+   "vraag": "Wat betekent dit bord?",
+   "opties": [
+    "Je hebt voorrang bij de verkeerslichten.",
+    "Let op: verderop staan verkeerslichten.",
+    "De verkeerslichten werken niet."
+   ],
+   "antwoord": 1,
+   "uitleg": "Een driehoekig bord met een rode rand waarschuwt voor gevaar. Het plaatje laat zien waarvoor: hier voor verkeerslichten die je misschien niet direct ziet, bijvoorbeeld na een bocht.",
+   "ezelsbrug": "Driehoek = let op. Het plaatje zegt waarvoor.",
+   "beeld": {
+    "type": "bord",
+    "code": "J-licht"
+   }
+  },
+  {
+   "id": "r01-e01-35",
+   "onderwerp": "veilig-rijden",
+   "vaardigheid": "gevaarherkenning",
+   "vraag": "Je rijdt 50 km/h. Voor je fietst iemand langs geparkeerde auto's. Verderop gaat het portier van een geparkeerde auto open. Wat gaat er waarschijnlijk gebeuren?",
+   "opties": [
+    "De fietser stopt achter het open portier.",
+    "Het portier gaat dicht voordat de fietser er is.",
+    "De fietser gaat uitwijken naar het midden van de weg, voor jou langs."
+   ],
+   "antwoord": 2,
+   "uitleg": "De fietser moet om het open portier heen en zal daarvoor naar links uitwijken, de rijbaan op. Houd daar rekening mee: laat het gas los en geef de fietser ruimte.",
+   "ezelsbrug": "Open portier voor een fietser = fietser voor jouw bumper.",
+   "situatie": true,
+   "beeld": {
+    "type": "weg",
+    "breedte": 40,
+    "hoogte": 20,
+    "rijbaan": [
+     -5.2,
+     3.5
+    ],
+    "label": "50 km/h",
+    "elementen": [
+     {
+      "el": "voertuig",
+      "x": -15,
+      "y": -1.6,
+      "h": 0,
+      "jij": true
+     },
+     {
+      "el": "voertuig",
+      "x": -4,
+      "y": -4.0,
+      "h": 0,
+      "kleur": "paars"
+     },
+     {
+      "el": "voertuig",
+      "x": 3.2,
+      "y": -4.0,
+      "h": 0,
+      "kleur": "blauwgroen",
+      "portier": true
+     },
+     {
+      "el": "voertuig",
+      "x": 10.4,
+      "y": -4.0,
+      "h": 0,
+      "kleur": "geel"
+     },
+     {
+      "el": "voertuig",
+      "x": -7.5,
+      "y": -2.2,
+      "h": 0,
+      "soort": "fiets"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01-e01-36",
+   "onderwerp": "voertuig",
+   "vaardigheid": "kennis",
+   "vraag": "Wanneer controleer je de bandenspanning het best?",
+   "opties": [
+    "Als de banden koud zijn, bijvoorbeeld voor vertrek.",
+    "Alleen bij de APK.",
+    "Direct na een lange rit over de snelweg."
+   ],
+   "antwoord": 0,
+   "uitleg": "Warme banden geven een te hoge waarde. Controleer daarom bij koude banden, ongeveer eens per maand. De juiste spanning staat in het instructieboekje of op een sticker in de deurstijl of het tankklepje.",
+   "ezelsbrug": "Koude band, eerlijke meter."
+  },
+  {
+   "id": "r01-e01-37",
+   "onderwerp": "gebruik-weg",
+   "vaardigheid": "inzicht",
+   "vraag": "Twee rijstroken worden één. Het verkeer rijdt langzaam. Wat is de beste manier?",
+   "opties": [
+    "Zo vroeg mogelijk invoegen op de rijstrook die doorloopt.",
+    "Op de rijstrook die ophoudt wachten tot de file voorbij is.",
+    "Doorrijden tot het einde van de rijstrook die ophoudt en dan om de beurt invoegen (ritsen)."
+   ],
+   "antwoord": 2,
+   "uitleg": "Bij langzaam verkeer is ritsen het beste: beide rijstroken zo lang mogelijk gebruiken en aan het eind om de beurt invoegen. Zo blijft het verkeer het best doorrijden en ontstaan er minder lange files.",
+   "ezelsbrug": "Als een rits: tandje links, tandje rechts – en pas aan het eind."
+  },
+  {
+   "id": "r01-e01-38",
+   "onderwerp": "voorrang",
+   "vaardigheid": "inzicht",
+   "vraag": "Dit is een gelijkwaardig kruispunt. In welke volgorde mogen de bestuurders rijden?",
+   "opties": [
+    "B – C – A",
+    "C – B – A",
+    "A – B – C"
+   ],
+   "antwoord": 1,
+   "uitleg": "C komt voor B van rechts en heeft zelf niemand van rechts: C mag eerst. Daarna B. A slaat linksaf en laat de tegemoetkomende B (die rechtdoor gaat) eerst gaan. A is dus als laatste.",
+   "ezelsbrug": "Zoek eerst wie niemand van rechts heeft. Daarna: afslaan wacht op rechtdoor.",
+   "beeld": {
+    "type": "kruispunt",
+    "voertuigen": [
+     {
+      "arm": "S",
+      "d": 10,
+      "beweging": "links",
+      "knipper": "L",
+      "label": "A",
+      "kleur": "geel"
+     },
+     {
+      "arm": "N",
+      "d": 10,
+      "beweging": "rechtdoor",
+      "label": "B",
+      "kleur": "groen"
+     },
+     {
+      "arm": "W",
+      "d": 10,
+      "beweging": "rechts",
+      "knipper": "R",
+      "label": "C",
+      "kleur": "rood"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01-e01-39",
+   "onderwerp": "veilig-rijden",
+   "vaardigheid": "gevaarherkenning",
+   "vraag": "Je rijdt 80 km/h op een rustige provinciale weg. Het is droog en je kunt ver vooruit kijken. Er is geen ander verkeer en er zijn geen zijwegen in de buurt. Wat doe je?",
+   "opties": [
+    "Remmen",
+    "Gas loslaten",
+    "Niets"
+   ],
+   "antwoord": 2,
+   "uitleg": "Er is geen gevaar en je snelheid past bij de situatie. Je hoeft niets te doen.",
+   "ezelsbrug": "Geen gevaar te zien? Dan hoef je ook niets te doen.",
+   "situatie": true
+  },
+  {
+   "id": "r01-e01-40",
+   "onderwerp": "verkeerstekens",
+   "vaardigheid": "inzicht",
+   "vraag": "Je staat voor een rood verkeerslicht. Een politieagent gebaart dat je moet doorrijden. Wat doe je?",
+   "opties": [
+    "Eerst toeteren en dan doorrijden.",
+    "Wachten tot het licht groen wordt.",
+    "Doorrijden, want de aanwijzing van de agent gaat voor."
+   ],
+   "antwoord": 2,
+   "uitleg": "Aanwijzingen van de politie of een verkeersregelaar gaan boven verkeerslichten, verkeersborden en verkeersregels. Rijd voorzichtig door.",
+   "ezelsbrug": "Mens gaat voor licht, licht voor bord, bord voor regel."
+  },
+  {
+   "id": "r01-e01-41",
+   "onderwerp": "wetgeving",
+   "vaardigheid": "kennis",
+   "vraag": "Je hebt een fietsendrager achter op je auto. Het kenteken van je auto is daardoor niet goed te zien. Wat is verplicht?",
+   "opties": [
+    "Een bordje met je naam en adres.",
+    "Niets, zolang de achterlichten van de auto werken.",
+    "Een extra kentekenplaat met het kenteken van je auto op de fietsendrager."
+   ],
+   "antwoord": 2,
+   "uitleg": "Je kenteken moet altijd te zien zijn. Daarom hang je een extra (derde) kentekenplaat op de fietsendrager. Ook je achterlichten, remlichten en richtingaanwijzers moeten zichtbaar zijn; die zitten vaak op de drager zelf.",
+   "ezelsbrug": "Fietsen achterop? Kenteken erachter: een derde plaat."
+  },
+  {
+   "id": "r01-e01-42",
+   "onderwerp": "veilig-rijden",
+   "vaardigheid": "gevaarherkenning",
+   "vraag": "Je rijdt 80 km/h buiten de bebouwde kom. Ongeveer 100 meter voor je staat een wagen met een oranje zwaailicht in de berm. Er werken mensen langs de weg. Wat doe je?",
+   "opties": [
+    "Remmen",
+    "Gas loslaten",
+    "Niets"
+   ],
+   "antwoord": 1,
+   "uitleg": "Bij werkzaamheden kunnen mensen of materialen opeens op de weg komen. Het gevaar is nog niet dichtbij: laat het gas los en houd ruimte.",
+   "ezelsbrug": "Oranje licht = opletten, voet van het gas.",
+   "situatie": true
+  },
+  {
+   "id": "r01-e01-43",
+   "onderwerp": "veilig-rijden",
+   "vaardigheid": "inzicht",
+   "vraag": "Je komt als eerste bij een ongeluk op een drukke weg. Wat doe je eerst?",
+   "opties": [
+    "Zorgen voor je eigen veiligheid en de plek veilig maken (alarmlichten, veiligheidshesje), en 112 bellen.",
+    "Meteen de gewonden uit de auto halen.",
+    "Foto's maken voor de verzekering."
+   ],
+   "antwoord": 0,
+   "uitleg": "Eerst je eigen veiligheid en die van anderen: parkeer veilig, zet je alarmlichten aan en trek een hesje aan als je dat hebt. Bel 112. Verplaats gewonden alleen als er direct gevaar is, zoals brand.",
+   "ezelsbrug": "Eerst jezelf, dan de plek, dan 112, dan helpen."
+  },
+  {
+   "id": "r01-e01-44",
+   "onderwerp": "voorrang",
+   "vaardigheid": "kennis",
+   "vraag": "Je hebt groen licht. Van links nadert een brandweerauto met blauw zwaailicht en sirene. Wat doe je?",
+   "opties": [
+    "Doorrijden en toeteren.",
+    "De brandweerauto voor laten gaan.",
+    "Doorrijden, want jij hebt groen licht."
+   ],
+   "antwoord": 1,
+   "uitleg": "Voertuigen met blauw zwaailicht én sirene moet je altijd voor laten gaan, ook als jij groen licht hebt. Maak ruimte zonder anderen in gevaar te brengen.",
+   "ezelsbrug": "Blauw licht en sirene? Altijd baan vrij."
+  },
+  {
+   "id": "r01-e01-45",
+   "onderwerp": "verantwoord",
+   "vaardigheid": "kennis",
+   "vraag": "Op je dak staat een lege dakkoffer. Wat is beter voor het milieu?",
+   "opties": [
+    "Hem eraf halen als je hem niet gebruikt; hij zorgt voor veel luchtweerstand.",
+    "Laten zitten; het maakt niet uit voor het verbruik.",
+    "Hem open zetten, zodat de wind erdoor kan."
+   ],
+   "antwoord": 0,
+   "uitleg": "Een dakkoffer of imperiaal zorgt voor extra luchtweerstand, ook als hij leeg is. Je auto verbruikt daardoor meer brandstof of stroom. Haal hem eraf als je hem niet nodig hebt.",
+   "ezelsbrug": "Leeg op het dak = geld in de wind."
+  },
+  {
+   "id": "r01-e01-46",
+   "onderwerp": "bijzonder",
+   "vaardigheid": "inzicht",
+   "vraag": "Je nadert een overweg zonder spoorbomen en zonder lichten. Wat doe je?",
+   "opties": [
+    "Langzamer rijden, goed naar links en rechts kijken en luisteren. Een trein gaat altijd voor.",
+    "Op de overweg stoppen om goed te kunnen kijken.",
+    "Met dezelfde snelheid doorrijden; er komt zelden een trein."
+   ],
+   "antwoord": 0,
+   "uitleg": "Een trein kan niet uitwijken en heeft een heel lange remweg. Bij een overweg zonder bomen of lichten moet je zelf goed opletten. Stop nooit óp de overweg.",
+   "ezelsbrug": "Spoor in zicht: kijken, luisteren, en nooit stoppen op de rails."
+  },
+  {
+   "id": "r01-e01-47",
+   "onderwerp": "bijzonder",
+   "vaardigheid": "kennis",
+   "vraag": "Op een rijstrook staat 'BUS' op de weg en langs de weg staat een bord voor een busbaan. Mag je met je auto over deze rijstrook rijden?",
+   "opties": [
+    "Ja",
+    "Nee"
+   ],
+   "antwoord": 1,
+   "uitleg": "Een busbaan is alleen voor lijnbussen, en soms ook voor taxi's of hulpdiensten als dat op een bord staat. Met een gewone auto mag je er niet overheen rijden.",
+   "ezelsbrug": "Staat er BUS op de weg, dan is die strook niet voor jou.",
+   "beeld": {
+    "type": "weg",
+    "breedte": 40,
+    "hoogte": 22,
+    "rijbaan": [
+     -7.0,
+     3.5
+    ],
+    "label": "binnen de bebouwde kom",
+    "elementen": [
+     {
+      "el": "lijn",
+      "a": [
+       -20,
+       -3.5
+      ],
+      "b": [
+       20,
+       -3.5
+      ],
+      "dikte": 0.25
+     },
+     {
+      "el": "wegtekst",
+      "x": 2,
+      "y": -5.25,
+      "tekst": "BUS",
+      "grootte": 1.7
+     },
+     {
+      "el": "voertuig",
+      "x": -12,
+      "y": -1.75,
+      "h": 0,
+      "jij": true
+     },
+     {
+      "el": "voertuig",
+      "x": 13,
+      "y": -5.25,
+      "h": 0,
+      "soort": "bus"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r01-e01-48",
+   "onderwerp": "veilig-rijden",
+   "vaardigheid": "inzicht",
+   "vraag": "Je auto heeft ABS en je moet een noodstop maken. Wat doe je?",
+   "opties": [
+    "Het rempedaal steeds kort intrappen en loslaten (pompen).",
+    "Het rempedaal krachtig ingetrapt houden (en de koppeling intrappen) en blijven sturen waar nodig.",
+    "Zachtjes remmen, zodat je niet slipt."
+   ],
+   "antwoord": 1,
+   "uitleg": "Met ABS blokkeren je wielen niet, zodat je kunt blijven sturen. Rem daarom vol en blijf het pedaal intrappen, ook als het trilt of gromt. Pompen maakt je remweg juist langer.",
+   "ezelsbrug": "ABS = Alles Blijft Sturen: vol op de rem en blijven trappen."
+  },
+  {
+   "id": "r01-e01-49",
+   "onderwerp": "bijzonder",
+   "vaardigheid": "kennis",
+   "vraag": "Wat betekent een oranje (geel) zwaailicht op een voertuig?",
+   "opties": [
+    "Het voertuig mag door rood rijden.",
+    "Het waarschuwt voor een langzaam of bijzonder voertuig of voor werkzaamheden. Wees extra voorzichtig.",
+    "Het is een voorrangsvoertuig; je moet het voor laten gaan."
+   ],
+   "antwoord": 1,
+   "uitleg": "Een oranje zwaailicht zie je op bijvoorbeeld bergingsvoertuigen, wegwerkers, tractoren en brede transporten. Het is een waarschuwing, geen voorrangssignaal. Alleen blauw zwaailicht met sirene geeft voorrang.",
+   "ezelsbrug": "Oranje = opletten. Blauw = opzij."
+  },
+  {
+   "id": "r01-e01-50",
+   "onderwerp": "verantwoord",
+   "vaardigheid": "kennis",
+   "vraag": "Je hebt een beetje alcohol gedronken én cannabis gebruikt. Wat is juist?",
+   "opties": [
+    "Je mag rijden zolang je onder de 0,5 promille zit.",
+    "Bij een combinatie van alcohol en drugs geldt een nullimiet: je mag niet rijden.",
+    "Cannabis telt niet mee als je je goed voelt."
+   ],
+   "antwoord": 1,
+   "uitleg": "Alcohol en drugs versterken elkaars werking. Daarom geldt voor de combinatie een nullimiet: als er iets van wordt aangetoond, ben je strafbaar. Laat de auto dus staan.",
+   "ezelsbrug": "Drank én drugs = nul kans achter het stuur."
+  }
+ ]
+}
