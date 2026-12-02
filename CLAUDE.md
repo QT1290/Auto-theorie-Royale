@@ -27,6 +27,47 @@ Het handigst is om een bronscript te schrijven zoals `tools/bron/reeks-01.py` (h
 `JA`; de goede optie staat eerst en wordt deterministisch gehusseld). Bewaar dat script naast de
 vorige in `tools/bron/`.
 
+## Slim herhalen (toepassen bij elke nieuwe reeks)
+
+De gebruiker vraagt om nieuwe examens als de vorige zijn afgerond. Pas dan slim herhalen toe:
+vragen die fout gingen komen terug, in een **nieuwe vorm** (zelfde regel, andere situatie of
+formulering), met in de JSON `"herhaalt": ["<id van de oorspronkelijke vraag>"]`. Verwijs altijd naar
+de oorspronkelijke vraag (de eerste in de keten), ook als je een herhaling herhaalt.
+
+De gegevens staan onderaan het geplakte overzicht, na `DATA (voor slim herhalen):`, als JSON:
+`vragen[id] = {f: keer fout, g: keer goed, lf: datum laatst fout, h: historie "FG…" (oud → nieuw),
+hg/hf: keer goed/fout als herhaling, hh: historie van de herhalingen, r: de oorspronkelijke vraag als
+deze vraag zelf een herhaling was}`. Een foute herhaalvraag hoort bij zijn oorspronkelijke vraag (`r`).
+
+Bepaal per oorspronkelijke vraag het "doosje" (Leitner-methode, interval in reeksen):
+
+| Situatie | Doosje | Wat te doen in de nieuwe reeks |
+|---|---|---|
+| Fout, nog niet herhaald | 1 | 1 herhaalvraag |
+| Herhaling ging (laatst) fout, of 2× of vaker fout zonder goede herhaling | 1+ | 2 herhaalvragen (in elk examen één) |
+| Herhaling 1× goed | 2 | deze reeks overslaan, de reeks daarna 1 herhaalvraag |
+| Herhaling 2× achter elkaar goed | klaar | niet meer herhalen |
+
+Bepaal voor doosje 2 aan de hand van de vorige `tools/bron/reeks-NN.py` (en de `herhaalt`-velden)
+in welke reeks de laatste herhaling zat.
+
+Regels:
+- Maximaal ±15 herhaalvragen per examen (30%); de rest is nieuw. Bij meer kandidaten eerst
+  doosje 1+, dan de vaakst foute, dan de meest recente.
+- Een herhaalvraag telt mee in de gewone verdeling over de onderwerpen.
+- Maak een herhaalvraag echt anders: een andere situatie, tekening, volgorde of vraagvorm. Het doel
+  is dat de regel blijft hangen, niet dat het antwoord wordt onthouden.
+- Noem in je bericht aan de gebruiker kort hoeveel herhaalvragen erin zitten en over welke regels.
+
+De app gebruikt `herhaalt` om bij te houden of een fout is "hersteld": een goed beantwoorde
+herhaling telt in "Oefen je fouten" mee als goed, en in de bespreking staat een label "Herhaling".
+
+## Streak
+
+De app telt een streak: het aantal dagen op rij waarop minstens één examen is ingeleverd
+(oefenvragen tellen niet). Dit wordt berekend uit de pogingen; er is geen apart veld voor. In het
+overzicht voor Claude staat de streak bovenaan. Het heeft geen invloed op het maken van reeksen.
+
 ## Opzet van een examen (zoals het CBR sinds 7 april 2025)
 
 - 50 vragen, 30 minuten, geslaagd bij 44 goed. Eén geheel, geen losse onderdelen.
@@ -60,6 +101,7 @@ vorige in `tools/bron/`.
 ```
 
 - `id` moet beginnen met de examen-id (de app gebruikt dat voor "fouten oefenen").
+- `herhaalt` (optioneel): lijst met id's van eerdere foute vragen die deze vraag herhaalt (zie Slim herhalen).
 - `onderwerp` (de 8 CBR-onderwerpen): `gebruik-weg`, `voorrang`, `bijzonder`, `veilig-rijden`,
   `verkeerstekens`, `verantwoord`, `wetgeving`, `voertuig`.
 - `vaardigheid`: `kennis` (een regel of feit weten), `inzicht` (een regel toepassen in een situatie),

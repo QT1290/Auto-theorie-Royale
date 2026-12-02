@@ -28,6 +28,7 @@ ELEMENTEN = {"weg", "stoep", "fietspad", "zand", "gras", "vlak", "veelhoek", "hu
 GH = ["Remmen", "Gas loslaten", "Niets"]
 
 fouten, waarsch = [], []
+ALLE_IDS = set()  # alle vraag-id's uit alle examens (voor 'herhaalt')
 
 
 def fout(m): fouten.append(m)
@@ -122,6 +123,16 @@ def check_examen(info, alle_teksten):
             let_op(f"{qid}: Remmen/Gas loslaten/Niets zonder 'situatie': true")
         if q.get("beeld"):
             check_beeld(qid, q["beeld"])
+        h = q.get("herhaalt")
+        if h is not None:
+            if not isinstance(h, list) or not all(isinstance(x, str) for x in h):
+                fout(f"{qid}: 'herhaalt' moet een lijst met vraag-id's zijn")
+            else:
+                for orig in h:
+                    if orig not in ALLE_IDS:
+                        fout(f"{qid}: 'herhaalt' verwijst naar onbekende vraag '{orig}'")
+                    elif orig.split("-")[:2] == qid.split("-")[:2]:
+                        fout(f"{qid}: 'herhaalt' moet naar een vraag uit een eerder examen verwijzen")
         sleutel = (q.get("vraag", "").strip().lower(), tuple(sorted(o)))
         if sleutel in alle_teksten and q.get("vraag", "").lower() not in ("wat betekent dit bord?",):
             let_op(f"{qid}: zelfde vraag en opties als {alle_teksten[sleutel]}")
@@ -133,6 +144,13 @@ def main():
     alleen = sys.argv[1] if len(sys.argv) > 1 else None
     idx = json.load(open(os.path.join(EX, "index.json"), encoding="utf-8"))
     alle_ids, alle_teksten = set(), {}
+    for rk in idx.get("reeksen", []):
+        for info in rk.get("examens", []):
+            try:
+                for q in json.load(open(os.path.join(EX, info["bestand"]), encoding="utf-8")).get("vragen", []):
+                    ALLE_IDS.add(q.get("id"))
+            except Exception:
+                pass
     for rk in idx.get("reeksen", []):
         for info in rk.get("examens", []):
             if info["id"] in alle_ids:
@@ -149,6 +167,9 @@ def main():
             print("  onderwerpen :", ", ".join(f"{k} {v}" for k, v in ond.most_common()))
             print("  vaardigheid :", ", ".join(f"{k} {v}" for k, v in vd.most_common()))
             print("  goede letter:", ", ".join(f"{k} {letters[k]}" for k in "ABCD" if letters[k]))
+            nh = sum(1 for q in V if q.get("herhaalt"))
+            if nh:
+                print(f"  herhaling   : {nh} vragen herhalen eerdere fouten")
             if vd.get("gevaarherkenning", 0) < 6:
                 let_op(f"{info['id']}: weinig gevaarherkenning ({vd.get('gevaarherkenning', 0)})")
             if letters and max(letters.values()) > 0.5 * sum(letters.values()):

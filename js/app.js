@@ -77,7 +77,9 @@
   }
 
   function vraagMeta(q) {
-    return { onderwerp: q.onderwerp, vaardigheid: q.vaardigheid, tekst: q.vraag.slice(0, 140) };
+    const m = { onderwerp: q.onderwerp, vaardigheid: q.vaardigheid, tekst: q.vraag.slice(0, 140) };
+    if (q.herhaalt && q.herhaalt.length) m.herhaalt = q.herhaalt;
+    return m;
   }
 
   /* ------------------------------------------------------------ gedeelde stukken */
@@ -106,6 +108,50 @@
       ${q.situatie ? `<p class="situatie">Situatievraag – in het echte examen zie je hier een korte animatie.</p>` : ""}`;
   }
   function pogingenVan(id) { return DB.pogingen.filter((p) => p.examen === id); }
+
+  /* ------------------------------------------------------------ streak */
+  const dagSleutel = (t) => {
+    const d = new Date(t);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  const dagTerug = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d; };
+  function streakInfo() {
+    const dagen = new Set(DB.pogingen.map((p) => dagSleutel(p.eind)));
+    const vandaagGedaan = dagen.has(dagSleutel(dagTerug(0)));
+    let huidig = 0;
+    for (let n = vandaagGedaan ? 0 : 1; dagen.has(dagSleutel(dagTerug(n))); n++) huidig++;
+    let langste = 0, run = 0, vorige = null;
+    for (const k of [...dagen].sort()) {
+      const d = new Date(k + "T12:00:00");
+      run = vorige && Math.round((d - vorige) / 86400000) === 1 ? run + 1 : 1;
+      langste = Math.max(langste, run);
+      vorige = d;
+    }
+    const week = [];
+    for (let n = 6; n >= 0; n--) {
+      const d = dagTerug(n);
+      week.push({ dag: d.toLocaleDateString("nl-NL", { weekday: "short" }).replace(".", "").slice(0, 2), gedaan: dagen.has(dagSleutel(d)), vandaag: n === 0 });
+    }
+    return { huidig, langste, vandaagGedaan, week, totaalDagen: dagen.size };
+  }
+  function vlamSvg(aan) {
+    return `<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2c.6 3.2-1.4 5-2.9 6.6C7.6 10.2 6 12 6 14.6A6 6 0 0 0 12 21a6 6 0 0 0 6-6.2c0-2.6-1.3-4.3-2.4-5.6-.3 1.4-1 2.4-2 2.9.5-3.4-.4-6.6-1.6-10.1z" fill="${aan ? "#ff7a00" : "#c3c8cf"}"/><path d="M12 13.2c.3 1.6-.7 2.4-1.3 3.1-.4.5-.7 1-.7 1.7a2 2 0 0 0 4 .1c0-1.2-.6-2-1.1-2.6-.1.5-.4.9-.8 1.1.2-1.3 0-2.4-.1-3.4z" fill="${aan ? "#ffd23f" : "#e3e6ea"}"/></svg>`;
+  }
+  function streakHtml(compact) {
+    const st = streakInfo();
+    const dagen = (n) => `${n} ${n === 1 ? "dag" : "dagen"}`;
+    let msg;
+    if (st.vandaagGedaan) msg = "Vandaag gedaan! Morgen weer een examen om je streak te verlengen.";
+    else if (st.huidig > 0) msg = `Maak vandaag een examen om je streak van ${dagen(st.huidig)} te houden.`;
+    else if (st.totaalDagen > 0) msg = "Je streak is onderbroken. Maak vandaag een examen en begin opnieuw.";
+    else msg = "Maak vandaag je eerste examen en start je streak.";
+    return `<section class="streak ${st.vandaagGedaan ? "aan" : st.huidig ? "half" : "uit"}${compact ? " compact" : ""}">
+      <div class="st-kop">${vlamSvg(st.huidig > 0)}<div><div class="st-getal">${dagen(st.huidig)} op rij</div>
+      <div class="st-msg">${msg}</div></div></div>
+      <div class="st-week">${st.week.map((w) => `<div class="st-dag ${w.gedaan ? "ja" : ""} ${w.vandaag ? "nu" : ""}"><span></span><em>${w.dag}</em></div>`).join("")}</div>
+      ${st.langste > 1 ? `<div class="st-record">Langste streak: ${dagen(st.langste)}</div>` : ""}
+    </section>`;
+  }
 
   /* ------------------------------------------------------------ startscherm */
   async function home() {
@@ -148,6 +194,7 @@
       </section>` : "";
     $app.innerHTML = kop("Auto-theorie-Royale") + `<main class="pagina">
       ${lopend}
+      ${streakHtml(false)}
       <section class="intro"><h1>Oefenexamens theorie auto</h1><p class="lead">Net als bij het CBR: 50 vragen in één geheel, 30 minuten, geslaagd bij 44 goed.</p>${stats4()}</section>
       ${voortgang}
       ${reeksen}
@@ -294,8 +341,19 @@
       if (goed) score++; else fouten.push(q.id);
       const s = DB.vragen[q.id] || Object.assign({ gezien: 0, fout: 0 }, vraagMeta(q));
       Object.assign(s, vraagMeta(q));
-      s.gezien++; if (!goed) { s.fout++; s.laatstFout = Date.now(); }
+      s.gezien++; s.laatst = Date.now();
+      if (goed) s.goed = (s.goed || 0) + 1; else { s.fout++; s.laatstFout = Date.now(); }
+      s.hist = ((s.hist || "") + (goed ? "G" : "F")).slice(-8);
       DB.vragen[q.id] = s;
+      // slim herhalen: deze vraag toetst dezelfde regel als een eerdere foute vraag
+      for (const orig of q.herhaalt || []) {
+        const o = DB.vragen[orig];
+        if (!o) continue;
+        o.herhaling = o.herhaling || { goed: 0, fout: 0 };
+        if (goed) o.herhaling.goed++; else o.herhaling.fout++;
+        o.herhaling.laatst = Date.now();
+        o.herhaling.hist = ((o.herhaling.hist || "") + (goed ? "G" : "F")).slice(-8);
+      }
     }
     const p = {
       id: "p" + Date.now().toString(36),
@@ -332,6 +390,7 @@
         <div class="status">${p.geslaagd ? "Geslaagd" : "Niet geslaagd"}</div>
         <p>${nf} ${nf === 1 ? "fout" : "fouten"} (maximaal ${p.totaal - SLAAG} toegestaan) · tijd ${fmtTijd(p.duur)}</p>
       </section>
+      ${streakMelding(p)}
       <div class="knoppen">
         ${nf ? `<a class="knop groot" href="#/bespreking/${p.id}/0">Bespreek je fouten (${nf})</a>` : ""}
         <a class="knop licht" href="#/bespreking/${p.id}/alle">Alle vragen bekijken</a>
@@ -339,6 +398,17 @@
       <section class="kaart compact"><h2>Per onderwerp</h2>${rijen.map((r) => balkRij(r.naam, r.fout, r.totaal)).join("")}</section>
       <div class="knoppen"><a class="knop licht" href="#/voortgang">Mijn voortgang</a><a class="knop licht" href="#/">Naar de examens</a></div>
     </main>`;
+  }
+
+  function streakMelding(p) {
+    const st = streakInfo();
+    if (dagSleutel(p.eind) !== dagSleutel(Date.now())) return "";
+    const eerste = DB.pogingen.filter((x) => dagSleutel(x.eind) === dagSleutel(p.eind))[0] === p;
+    const n = st.huidig;
+    const tekst = eerste
+      ? (n > 1 ? `Je streak is nu <b>${n} dagen</b> op rij!${n === st.langste && n > 2 ? " Nieuw record!" : ""}` : "Je streak is gestart: <b>dag 1</b>. Kom morgen terug voor dag 2!")
+      : `Vandaag telde al mee voor je streak van <b>${n} ${n === 1 ? "dag" : "dagen"}</b>.`;
+    return `<div class="streak-melding">${vlamSvg(true)}<span>${tekst}</span></div>`;
   }
 
   function balkRij(naam, foutN, totaal) {
@@ -392,6 +462,7 @@
       ${gekozen == null ? `<p class="let-op">Deze vraag had je niet beantwoord.</p>` : goed ? `<p class="goed-melding">Deze had je goed.</p>` : ""}
       <div class="uitleg"><h3>Uitleg</h3><p>${esc(q.uitleg)}</p></div>
       <div class="ezelsbrug"><h3><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 21h6v-1H9v1zm3-19a7 7 0 0 0-4 12.74V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.26A7 7 0 0 0 12 2z" fill="currentColor"/></svg>Ezelsbruggetje</h3><p>${esc(q.ezelsbrug)}</p></div>
+      ${q.herhaalt && q.herhaalt.length ? `<p class="herhaal-label">Herhaling: deze vraag toetst dezelfde regel als een vraag die je eerder fout had.</p>` : ""}
       <div class="vraag-id">${esc(q.id)} · ${esc(VAARDIGHEDEN[q.vaardigheid] || q.vaardigheid)}</div>
     </article>`;
   }
@@ -414,7 +485,7 @@
       .sort((x, y) => y.fout / y.totaal - x.fout / x.totaal).slice(0, n);
   }
   function foutVragen() {
-    return Object.keys(DB.vragen).map((id) => ({ id, ...DB.vragen[id], gewicht: DB.vragen[id].fout - ((DB.oefen[id] || {}).goed || 0) }))
+    return Object.keys(DB.vragen).map((id) => ({ id, ...DB.vragen[id], gewicht: DB.vragen[id].fout - ((DB.oefen[id] || {}).goed || 0) - ((DB.vragen[id].herhaling || {}).goed || 0) }))
       .filter((v) => v.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht || (b.laatstFout || 0) - (a.laatstFout || 0));
   }
 
@@ -436,6 +507,7 @@
     const fv = foutVragen();
     const hist = P.slice(-12);
     $app.innerHTML = kop("Voortgang", "#/") + `<main class="pagina">
+      ${streakHtml(true)}
       <section class="stats4 los">
         <div><b>${P.length}</b><span>examens gemaakt</span></div>
         <div><b>${gem.toFixed(1).replace(".", ",")}</b><span>gemiddelde score</span></div>
@@ -506,6 +578,8 @@
     regels.push("AUTO-THEORIE-ROYALE – VOORTGANG (voor Claude)");
     regels.push("Datum: " + new Date().toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" }));
     regels.push(`Examens gemaakt: ${P.length} · geslaagd: ${P.filter((p) => p.geslaagd).length}`);
+    const st = streakInfo();
+    regels.push(`Streak: ${st.huidig} dagen op rij (langste ${st.langste}, totaal ${st.totaalDagen} oefendagen)`);
     regels.push("Scores (oud → nieuw): " + P.map((p) => `${p.titel} ${p.score}/50`).join(", "));
     const gemaakt = [...new Set(P.map((p) => p.examen))];
     regels.push("Gemaakte examen-id's: " + gemaakt.join(", "));
@@ -518,10 +592,24 @@
     Object.keys(VAARDIGHEDEN).filter((k) => vd[k])
       .forEach((k) => regels.push(`- ${VAARDIGHEDEN[k]}: ${pct(vd[k].fout, vd[k].totaal)}% fout (${vd[k].fout} van ${vd[k].totaal})`));
     regels.push("");
-    regels.push("Vragen die fout gingen (id · onderwerp · aantal keer fout · vraag):");
-    Object.keys(DB.vragen).map((id) => ({ id, ...DB.vragen[id] })).filter((v) => v.fout > 0)
-      .sort((a, b) => b.fout - a.fout).slice(0, 40)
-      .forEach((v) => regels.push(`- ${v.id} · ${v.onderwerp} · ${v.fout}x · "${v.tekst}"`));
+    regels.push("Vragen die fout gingen (id · onderwerp · fout/goed · laatst fout · herhaling · vraag):");
+    const fout = Object.keys(DB.vragen).map((id) => ({ id, ...DB.vragen[id] })).filter((v) => v.fout > 0)
+      .sort((a, b) => b.fout - a.fout || (b.laatstFout || 0) - (a.laatstFout || 0));
+    fout.slice(0, 60).forEach((v) => {
+      const h = v.herhaling ? `herhaald ${v.herhaling.goed}x goed, ${v.herhaling.fout}x fout` : "nog niet herhaald";
+      regels.push(`- ${v.id} · ${v.onderwerp} · ${v.fout}x fout, ${v.goed || 0}x goed · ${v.laatstFout ? dagSleutel(v.laatstFout) : "-"} · ${h} · "${v.tekst}"`);
+    });
+    // compacte gegevens voor slim herhalen (zie CLAUDE.md)
+    const data = { v: 1, datum: dagSleutel(Date.now()), examens: {}, vragen: {} };
+    P.forEach((p) => { (data.examens[p.examen] = data.examens[p.examen] || []).push(p.score); });
+    fout.forEach((v) => {
+      data.vragen[v.id] = { f: v.fout, g: v.goed || 0, lf: v.laatstFout ? dagSleutel(v.laatstFout) : null, h: v.hist || "",
+        hg: v.herhaling ? v.herhaling.goed : 0, hf: v.herhaling ? v.herhaling.fout : 0, hh: v.herhaling ? v.herhaling.hist || "" : "" };
+      if (v.herhaalt) data.vragen[v.id].r = v.herhaalt;
+    });
+    regels.push("");
+    regels.push("DATA (voor slim herhalen):");
+    regels.push(JSON.stringify(data));
     return regels.join("\n");
   }
 

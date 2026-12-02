@@ -1,7 +1,7 @@
 /* Service worker: maakt de app offline bruikbaar. Verhoog VERSIE bij elke wijziging aan de app-bestanden. */
-const VERSIE = "app-v1";
+const VERSIE = "app-v2";
 const SHELL = [
-  "./", "./index.html", "./css/app.css?v=1", "./js/beeld.js?v=1", "./js/app.js?v=1", "./manifest.webmanifest",
+  "./", "./index.html", "./css/app.css?v=2", "./js/beeld.js?v=2", "./js/app.js?v=2", "./manifest.webmanifest",
   "./fonts/FiraSans-Regular.woff2", "./fonts/FiraSans-Medium.woff2", "./fonts/FiraSans-SemiBold.woff2",
   "./fonts/FiraSans-Bold.woff2", "./fonts/FiraSans-Italic.woff2", "./icons/icon.svg", "./icons/icon-192.png",
 ];
